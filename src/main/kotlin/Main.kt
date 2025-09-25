@@ -44,6 +44,10 @@ fun main() {
     }
 }
 
+/**
+ * Clase básica que representa una cuenta bancaria con operaciones de depósito, retiro y consulta de
+ * saldo. Ejemplo de encapsulamiento con propiedades privadas y métodos públicos.
+ */
 class CuentaBancaria {
     private var saldo: Double = 0.0
 
@@ -59,17 +63,33 @@ class CuentaBancaria {
     public fun consultarSaldo() = saldo
 }
 
+/**
+ * HERENCIA: Clase base que define la estructura común para todos los empleados. La palabra 'open'
+ * permite que esta clase sea heredada por otras clases.
+ */
 open class Empleado(private val nombre: String, private val salario: Double) {
+    /**
+     * Método virtual que puede ser sobrescrito por las clases hijas. 'open' permite que el método
+     * sea overrideado.
+     */
     open fun mostrarInformacion() {
         println("Informacion del empleado: \n Nombre: $nombre\n Salario: $salario")
     }
 }
 
+/**
+ * HERENCIA: Clase que hereda de Empleado usando ':' Demuestra cómo una clase hija extiende la
+ * funcionalidad de la clase padre.
+ */
 class Gerente(
         private val nombre: String,
         private val salario: Double,
         private val bonificacion: Int
 ) : Empleado(nombre, salario) {
+    /**
+     * POLIMORFISMO: Sobrescribe el método de la clase padre con implementación específica.
+     * 'override' redefine el comportamiento heredado.
+     */
     override fun mostrarInformacion() {
         println(
                 "Informacion del gerente: \n Nombre: $nombre\n Salario: $salario\n Bonificacion: $bonificacion"
@@ -77,11 +97,19 @@ class Gerente(
     }
 }
 
+/**
+ * HERENCIA: Otra clase hija que hereda de Empleado. Muestra cómo diferentes clases pueden heredar
+ * de la misma clase base.
+ */
 class Desarrollador(
         private val nombre: String,
         private val salario: Double,
         private val lenguaje: String
 ) : Empleado(nombre, salario) {
+    /**
+     * POLIMORFISMO: Implementación específica del método heredado. Cada clase hija puede tener su
+     * propia versión del método.
+     */
     override fun mostrarInformacion() {
         println(
                 "Informacion del Desarrollador: \n Nombre: $nombre\n Salario: $salario\n Lenguaje: $lenguaje"
@@ -89,47 +117,80 @@ class Desarrollador(
     }
 }
 
+/**
+ * OVERLOADING: Clase que demuestra sobrecarga de métodos. Un mismo nombre de método con diferentes
+ * parámetros (cantidad o tipo).
+ */
 class Calculadora {
+    /** Suma dos enteros */
     fun sumar(a: Int, b: Int): Int {
         return a + b
     }
+    /** OVERLOADING: Mismo nombre, diferente cantidad de parámetros */
     fun sumar(a: Int, b: Int, c: Int): Int {
         return a + b + c
     }
+    /** OVERLOADING: Mismo nombre, diferente tipo de parámetros */
     fun sumar(a: Double, b: Double): Double {
         return a + b
     }
 }
 
+/**
+ * HERENCIA CON CLASES ABSTRACTAS: Clase base que no puede ser instanciada directamente. Define un
+ * contrato que las clases hijas deben implementar.
+ */
 abstract class Figura {
+    /** Método abstracto que debe ser implementado por todas las clases hijas */
     abstract fun calcularArea(): Double
 }
 
+/**
+ * HERENCIA: Clase que hereda de la clase abstracta Figura. Debe implementar obligatoriamente todos
+ * los métodos abstractos.
+ */
 class Cuadrado(private val lado: Double) : Figura() {
+    /** POLIMORFISMO: Implementación específica del método abstracto. */
     override fun calcularArea(): Double {
         return lado * lado
     }
 }
 
+/** HERENCIA: Otra implementación de la clase abstracta Figura. */
 class Triangulo(private val base: Double, private val altura: Double) : Figura() {
+    /** POLIMORFISMO: Implementación específica para calcular área de triángulo. */
     override fun calcularArea(): Double {
         return (base * altura) / 2
     }
 }
 
+/**
+ * POLIMORFISMO CON INTERFACES: Define un contrato que las clases deben cumplir. Las interfaces
+ * permiten polimorfismo sin herencia de implementación.
+ */
 interface IAnimal {
     fun HacerSonido()
     fun getNombre(): String
 }
 
+/**
+ * POLIMORFISMO: Implementa la interfaz IAnimal con comportamiento específico de perro. Diferentes
+ * clases pueden implementar la misma interfaz de manera distinta.
+ */
 class Perro(private val nombre: String) : IAnimal {
+    /** Implementación específica del sonido de un perro */
     override fun HacerSonido() {
         println("Guau!")
     }
     override fun getNombre() = nombre
 }
 
+/**
+ * POLIMORFISMO: Implementa la interfaz IAnimal con comportamiento específico de gato. Demuestra
+ * cómo el polimorfismo permite tratar diferentes objetos de manera uniforme.
+ */
 class Gato(private val nombre: String) : IAnimal {
+    /** Implementación específica del sonido de un gato */
     override fun HacerSonido() {
         println("Miau!")
     }
